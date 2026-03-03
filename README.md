@@ -1,35 +1,37 @@
-# PR Context Pack (MVP)
+# PR Context Pack
 
-Praktický generátor podkladů pro PR review, aby Machu nemusel ručně skládat kontext.
+A practical generator for pull request context.
+It creates a clean markdown report so PR drafting and review are faster and more consistent.
 
-## Co to dělá
+## Features
 
-Vygeneruje markdown report s:
-- branchem, HEAD, porovnáním vůči base branchi
-- seznamem commitů pro PR
-- diffstatem + top soubory podle změn
-- seznamem všech změněných souborů
-- risk scanem (`TODO/FIXME/HACK/XXX`) ve změněných souborech
-- hotovým checklistem + skeletonem PR popisu
+The generated report includes:
+- current branch, HEAD, and comparison target
+- commit list for the PR range
+- diff summary and top changed files
+- full changed file list
+- risk scan for markers (`TODO`, `FIXME`, `HACK`, `XXX`)
+- ready to use PR checklist and description template
 
-## Spuštění
+## Usage
 
 ```bash
-python3 /home/tomas/.openclaw/workspace/tools/pr_context_pack.py \
-  --repo /cesta/k/repu \
+python3 prcontextpack.py \
+  --repo /path/to/repository \
   --out PR_CONTEXT_PACK.md \
   --base origin/main
 ```
 
-Příklad pro aktuální repo workspace:
+Example:
 
 ```bash
-python3 /home/tomas/.openclaw/workspace/tools/pr_context_pack.py \
-  --repo /home/tomas/.openclaw/workspace \
-  --out /home/tomas/.openclaw/workspace/PR_CONTEXT_PACK.md
+python3 prcontextpack.py \
+  --repo . \
+  --out PR_CONTEXT_PACK.md \
+  --base origin/main
 ```
 
-## Poznámky
+## Notes
 
-- Když `origin/main` neexistuje, fallbackne na `HEAD~10`.
-- Výstup je čistý markdown, takže jde rovnou copy-paste do PR draftu.
+- If the selected base reference is missing, the tool falls back to `HEAD~10`.
+- Output is plain markdown, ready to paste into a PR description.
